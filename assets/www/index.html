@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="black">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<title>Тушь — манга офлайн и онлайн</title>
+<script>
+/* Тема до первой отрисовки, чтобы не было вспышки чужой темы.
+   Источник тот же, что у app.js: localStorage "tush.v1" -> settings.theme
+   ("black" | "gray" | "white", по умолчанию "black"); app.js потом
+   выставит тот же data-theme в applyTheme(). */
+(function () {
+  var theme = "black";
+  try {
+    var saved = JSON.parse(localStorage.getItem("tush.v1") || "{}");
+    if (saved && saved.settings &&
+        ["black", "gray", "white"].indexOf(saved.settings.theme) >= 0) {
+      theme = saved.settings.theme;
+    }
+  } catch (e) {}
+  document.documentElement.setAttribute("data-theme", theme);
+  var bg = { black: "#050505", gray: "#1c1c1e", white: "#f4f4f2" }[theme];
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", bg);
+})();
+</script>
+<style>
+/* Фон до загрузки app.css; значения совпадают с --bg в app.css. */
+html{background:#050505;color-scheme:dark}
+html[data-theme="gray"]{background:#1c1c1e}
+html[data-theme="white"]{background:#f4f4f2;color-scheme:light}
+</style>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <div class="boot" role="status" aria-label="Загрузка">
+    <span class="boot-dot" aria-hidden="true"></span>
+    <span>Тушь…</span>
+  </div>
+</div>
+<noscript><div class="noscript">Для работы «Туши» нужен включённый JavaScript.</div></noscript>
+<nav id="tabbar" aria-label="Основная навигация"></nav>
+<div id="overlay-root"></div>
+<div id="sheet-root"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
